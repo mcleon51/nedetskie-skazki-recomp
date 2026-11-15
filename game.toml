@@ -1,0 +1,97 @@
+# Nedetskie skazki / Недетские сказки (Бука, 2003, PC, 32-bit x86)
+# -- recomp-kit game configuration.
+# DRAFT: identity fields (hash, image base, entry point) verified against
+# the real binary. [hooks]/animation_counter are PLACEHOLDERS (0) -- replace
+# with addresses reverse-engineered from the Ghidra listings later.
+
+[game]
+id = "skazki"
+name = "Nedetskie skazki"
+app_name = "Skazki"
+bundle_id = "dev.recompkit.skazki"
+executable = "Skazki.exe"
+sha256 = "b71a9e916ff766968b00aa8270123c4020bfea743eccb242b75ea570d4bc44a3"
+image_base = 0x00400000
+entry_point = 0x004489D2
+heap_base = 0x01000000
+guest_size = 0x12000000
+guest_root = 'E:\Games\NedetskieSkazki'
+developer_exe = "original/Skazki.exe"
+windows_version = "4.10"
+
+[setup]
+required_dirs = ["Data", "Scripts"]
+
+[settings]
+rows = ["window", "controls"]
+
+[mods]
+builtin = "none"
+
+[touch]
+mode = "gestures"
+
+[translate]
+function_alignment = 16
+listings = "analysis/decompiled/Skazki.exe"
+globals = "globals.toml"
+animation_counter = 0x00000000
+volatile_reads = []
+entry_points = []
+# Skip videos through native replacements for StartAvi and the movie pump;
+# see overrides.h / overrides.cpp.
+overrides = "overrides.h"
+
+[hooks]
+frame_clock_begin = 0x00000000
+frame_clock_wait = 0x00000000
+frame_clock_wait_clamp = 0x00000000
+frame_clock_clamp_deadline = 0x00000000
+frame_clock_wait_deadline = 0x00000000
+cursor_surface_ptrs = [0x00000000, 0x00000000]
+mouse_vtable = 0x00000000
+mouse_device_ptr = 0x00000000
+mouse_device_right = 0x00000000
+camera = 0x00000000
+
+[modules.aux.SDL]
+name = "SDL.dll"
+path = "SDL.dll"
+sha256 = "68d6b0a1e55d8ae1f7ecd5f34bb2de931d1ded51f7afa4e519d119dbc3702891"
+base = 0x10000000
+size = 0x0003A000
+listings = "analysis/decompiled/SDL.dll"
+function_alignment = 4
+# SDL internals called through function pointers the listing scan misses:
+# 0x1000f38a is the getenv replacement's continuation used as a callback.
+entry_points = [0x1000f38a]
+
+[modules.aux.SDL_ttf]
+name = "SDL_ttf.dll"
+path = "SDL_ttf.dll"
+sha256 = "7d5abe5a35f54bac1f4129c7c0043f6adb3ab19f3c7147c074726a2d874d15d5"
+base = 0x10040000
+size = 0x0002C000
+listings = "analysis/decompiled/SDL_ttf.dll"
+function_alignment = 4
+entry_points = []
+
+[modules.aux.ZLib]
+name = "ZLib.dll"
+path = "ZLib.dll"
+sha256 = "238f5d1b1830745df6d14dddb9d9cd10ca4323469de611c467c93ec4837c240c"
+base = 0x10070000
+size = 0x0000E000
+listings = "analysis/decompiled/ZLib.dll"
+function_alignment = 4
+entry_points = []
+
+[modules.aux.python15]
+name = "python15.dll"
+path = "python15.dll"
+sha256 = "b7a1313029df9b50f1b27c587f03b8ba86059bf83dae2ac76be44483b6c8db0f"
+base = 0x10100000
+size = 0x00086000
+listings = "analysis/decompiled/python15.dll"
+function_alignment = 4
+entry_points = []

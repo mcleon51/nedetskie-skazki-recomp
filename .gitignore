@@ -1,0 +1,36 @@
+# Original game and local installation link
+original
+original/
+
+# Reverse-engineering input and generated listings
+analysis/
+
+# Generated native code, packages and platform builds
+build/
+
+# Logs, saves and local diagnostics
+logs/
+*.log
+*.dmp
+saves/
+savegames/
+profile/
+STATUS.md
+switches.txt
+
+# Game binaries and other copyrighted local inputs
+*.exe
+*.dll
+*.apk
+*.aab
+*.rss
+*.pyc
+
+# Tool caches and editor settings
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

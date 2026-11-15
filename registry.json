@@ -1,0 +1,20 @@
+{
+  "HKEY_LOCAL_MACHINE\\Software\\Buka\\Skazki": {
+    "Block0": {"type": 1, "data": "block0.rss"},
+    "Block1": {"type": 1, "data": "block1.rss"},
+    "Block2": {"type": 1, "data": "block2.rss"},
+    "Block3": {"type": 1, "data": "block3.rss"},
+    "Block4": {"type": 1, "data": "block4.rss"},
+    "Block5": {"type": 1, "data": "block5.rss"},
+    "Block6": {"type": 1, "data": "block6.rss"},
+    "Block7": {"type": 1, "data": "block7.rss"},
+    "Block8": {"type": 1, "data": "block8.rss"},
+    "Block9": {"type": 1, "data": "block9.rss"},
+    "Block10": {"type": 1, "data": "block10.rss"},
+    "Block11": {"type": 1, "data": "block11.rss"},
+    "Block12": {"type": 1, "data": "block12.rss"},
+    "Block13": {"type": 1, "data": "block13.rss"},
+    "Block14": {"type": 1, "data": "block14.rss"},
+    "CDDir": {"type": 1, "data": "Data/"}
+  }
+}

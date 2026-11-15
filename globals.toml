@@ -1,0 +1,4 @@
+# Skazki curated globals -- addresses the kit's code and mods read by name.
+# Empty is valid; add entries as reverse engineering identifies them.
+
+[globals]

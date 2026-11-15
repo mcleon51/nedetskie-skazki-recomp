@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "keys",
+  "safe_inset": true,
+  "groups": [
+    {
+      "id": "pause",
+      "controls": [
+        {
+          "kind": "key",
+          "scancode": "Escape",
+          "label": "II",
+          "anchor": "top-left",
+          "x": 16,
+          "y": 16,
+          "w": 64,
+          "h": 40
+        },
+        {
+          "kind": "button",
+          "button": "circle",
+          "label": "INV",
+          "anchor": "top-left",
+          "x": 92,
+          "y": 16,
+          "w": 64,
+          "h": 40
+        }
+      ]
+    }
+  ]
+}
