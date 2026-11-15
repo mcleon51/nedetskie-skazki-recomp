@@ -138,28 +138,12 @@ extern "C" int recomp_pointer_place(int32_t x, int32_t y, int32_t width, int32_t
     return 1;
 }
 
-// Native equivalent of the engine's case-sensitive name table walk. Compare a
-// byte at a time like the original; libc strcmp may read past the terminator.
+extern "C" void fn_0040a180(X86 *c);
+
+// Retain the translated lookup until the native equivalent reproduces every
+// observable register effect; the simplified version crashes script dispatch.
 extern "C" void skazki_lookup_named_native(X86 *c) {
-    const uint32_t name = arg(c, 0);
-    const uint32_t self = c->r[R_ECX];
-    c->r[R_EAX] = 0;
-    if (!name)
-        return;
-    const int32_t count = (int32_t)rd32(self + 0x4b4);
-    for (int32_t i = 0; i < count; ++i) {
-        const uint32_t object = rd32(self + 0x4b8 + (uint32_t)i * 4);
-        const uint32_t candidate = object + 0x48c;
-        for (uint32_t offset = 0;; ++offset) {
-            const uint8_t a = rd8(name + offset), b = rd8(candidate + offset);
-            if (a != b)
-                break;
-            if (!a) {
-                c->r[R_EAX] = object;
-                return;
-            }
-        }
-    }
+    fn_0040a180(c);
 }
 
 // Complete StartAvi immediately while preserving the state left by a movie
