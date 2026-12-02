@@ -19,6 +19,10 @@ void skazki_movie_pump_native(struct X86 *c);
 void skazki_sdl_lower_blit(struct X86 *c);
 #define FN_1001fe50 skazki_sdl_lower_blit
 
+// Decode the engine's RLE animation frames and ordered alpha natively.
+void skazki_rle_blit(struct X86 *c);
+#define FN_004140b0 skazki_rle_blit
+
 #ifdef __cplusplus
 }
 #endif

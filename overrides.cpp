@@ -43,8 +43,9 @@ extern "C" void skazki_sdl_lower_blit(X86 *c) {
         gm_valid(dst_rect, 8)) {
         const uint32_t flags = rd32(src);
         const uint32_t src_format = rd32(src + 4), dst_format = rd32(dst + 4);
-        if (!(flags & 0x15000u) && src_format && src_format == dst_format &&
+        if (!(flags & 0x14000u) && src_format && src_format == dst_format &&
             !rd32(src + 0x18) && !rd32(dst + 0x18)) {
+            const bool color_key = (flags & 0x1000u) != 0;
             const uint32_t bits = rd8(src_format + 1);
             if (bits && !(bits & 7)) {
                 const int32_t sx = (int16_t)rd16(src_rect), sy = (int16_t)rd16(src_rect + 2);
@@ -60,6 +61,36 @@ extern "C" void skazki_sdl_lower_blit(X86 *c) {
                         valid &= gm_valid(sa + (uint32_t)row * sp, bytes) &&
                                  gm_valid(da + (uint32_t)row * dp, bytes);
                     if (valid) {
+                        if (color_key) {
+                            const uint32_t key = rd32(src_format + 0x1c);
+                            if (bits != 8 && bits != 16 && bits != 32) {
+                                fn_1001fe50(c);
+                                return;
+                            }
+                            for (int32_t row = 0; row < h; ++row) {
+                                uint32_t s = sa + (uint32_t)row * sp, d = da + (uint32_t)row * dp;
+                                for (int32_t x = 0; x < w; ++x) {
+                                    if (bits == 8) {
+                                        const uint8_t value = rd8(s);
+                                        if (value != key)
+                                            wr8(d, value);
+                                        ++s, ++d;
+                                    } else if (bits == 16) {
+                                        const uint16_t value = rd16(s);
+                                        if (value != key)
+                                            wr16(d, value);
+                                        s += 2, d += 2;
+                                    } else {
+                                        const uint32_t value = rd32(s);
+                                        if (value != key)
+                                            wr32(d, value);
+                                        s += 4, d += 4;
+                                    }
+                                }
+                            }
+                            c->r[R_EAX] = 0;
+                            return;
+                        }
                         if (src == dst && da > sa) {
                             for (int32_t row = h - 1; row >= 0; --row)
                                 memmove(g_mem + da + (uint32_t)row * dp,
@@ -77,6 +108,15 @@ extern "C" void skazki_sdl_lower_blit(X86 *c) {
         }
     }
     fn_1001fe50(c);
+}
+
+extern "C" void fn_004140b0(X86 *c);
+
+// Keep the reference RLE implementation while the scaled-image path is being
+// validated. The cooperative poll preserves the original thread timing.
+extern "C" void skazki_rle_blit(X86 *c) {
+    recomp_backedge_poll();
+    fn_004140b0(c);
 }
 
 // Complete StartAvi immediately while preserving the state left by a movie
