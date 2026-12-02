@@ -88,6 +88,12 @@ cmd\_build_app.cmd
 
 Результат появляется в `build\recomp`, а собранный пакет — в `build\package\Skazki`.
 
+Native-тесты запускаются тем же окружением Visual Studio:
+
+```bat
+cmd\_test_native.cmd
+```
+
 ## Сборка Android
 
 В командной строке из папки recomp-kit:
