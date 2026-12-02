@@ -15,6 +15,10 @@ void skazki_StartAvi_native(struct X86 *c);
 void skazki_movie_pump_native(struct X86 *c);
 #define FN_0040c0a0 skazki_movie_pump_native
 
+// Accelerate plain same-format SDL blits; complex conversions stay in SDL.
+void skazki_sdl_lower_blit(struct X86 *c);
+#define FN_1001fe50 skazki_sdl_lower_blit
+
 #ifdef __cplusplus
 }
 #endif
